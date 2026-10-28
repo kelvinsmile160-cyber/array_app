@@ -131,7 +131,16 @@ def func_c():
 
 
 def func_d():
-    print("Пока не реализовано")
+    arr = state["array"]
+    sums = [int(row.sum()) for row in arr]
+
+    print("Суммы элементов по строкам:")
+    for i, s in enumerate(sums):
+        print(f"  Строка {i}: {s}")
+
+    best = max(range(len(sums)), key=lambda i: sums[i])
+    print(f"Строка с наибольшей суммой: {best} (сумма = {sums[best]})")
+    print(f"Элементы строки: {[int(x) for x in arr[best]]}")
 
 
 def func_e():
