@@ -94,7 +94,23 @@ def func_a():
 
 
 def func_b():
-    print("Пока не реализовано")
+    arr = state["array"]
+    n, m = arr.shape
+    if n != m:
+        print("Ошибка: для работы с диагоналями массив должен быть квадратным (ширина = высота).")
+        return
+
+    main_diag = [int(arr[i, i]) for i in range(n)]
+    anti_diag = [int(arr[i, n - 1 - i]) for i in range(n)]
+
+    product = 1
+    for x in main_diag:
+        product *= x
+
+    print(f"Главная диагональ: {main_diag}")
+    print(f"Побочная диагональ: {anti_diag}")
+    print(f"Сумма элементов побочной диагонали: {sum(anti_diag)}")
+    print(f"Произведение элементов главной диагонали: {product}")
 
 
 def func_c():
