@@ -206,7 +206,8 @@ def main():
         elif choice == "4":
             run_functions()
         elif choice == "5":
-            print("Пока не реализовано")
+            print("Программа завершена. До свидания!")
+            break
         else:
             print("Неверный выбор. Введите число от 1 до 5.")
 
