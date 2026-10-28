@@ -144,7 +144,18 @@ def func_d():
 
 
 def func_e():
-    print("Пока не реализовано")
+    arr = state["array"]
+    first_row_sum = int(arr[0].sum())
+    result = arr.copy()
+    result[result < first_row_sum] = first_row_sum
+
+    print(f"Сумма элементов первой строки: {first_row_sum}")
+    print("Исходный массив:")
+    for row in arr:
+        print(" ".join(f"{x:4d}" for x in row))
+    print("Массив после замены:")
+    for row in result:
+        print(" ".join(f"{x:4d}" for x in row))
 
 
 def run_functions():
