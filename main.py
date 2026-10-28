@@ -78,6 +78,53 @@ def view_array():
         print(" ".join(f"{x:4d}" for x in row))
 
 
+# ---------- Functions (variant 18: tasks 4, 8, 12, 20, 29) ----------
+
+def func_a():
+    print("Not implemented yet")
+
+
+def func_b():
+    print("Not implemented yet")
+
+
+def func_c():
+    print("Not implemented yet")
+
+
+def func_d():
+    print("Not implemented yet")
+
+
+def func_e():
+    print("Not implemented yet")
+
+
+def run_functions():
+    if state["array"] is None:
+        print("Error: the array has not been created yet (menu item 2).")
+        return
+
+    actions = {"a": func_a, "b": func_b, "c": func_c, "d": func_d, "e": func_e}
+
+    while True:
+        print("\n--- Functions ---")
+        print("a. Sum of elements with both odd indices")
+        print("b. Sum of anti-diagonal and product of main diagonal")
+        print("c. Count of positive elements above the main diagonal")
+        print("d. Row with the largest sum of elements")
+        print("e. Replace elements smaller than the first row sum with that sum")
+        print("0. Back")
+        choice = input("Choose an item (a-e or 0): ").strip().lower()
+
+        if choice == "0":
+            return
+        elif choice in actions:
+            actions[choice]()
+        else:
+            print("Invalid choice. Enter a letter from a to e, or 0.")
+
+
 def show_menu():
     print("\n=== Main menu ===")
     print("1. Enter array size")
@@ -99,7 +146,7 @@ def main():
         elif choice == "3":
             view_array()
         elif choice == "4":
-            print("Not implemented yet")
+            run_functions()
         elif choice == "5":
             print("Not implemented yet")
         else:
