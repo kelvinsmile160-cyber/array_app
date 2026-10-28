@@ -68,6 +68,16 @@ def create_array():
             print("Invalid choice. Enter a number from 1 to 3.")
 
 
+def view_array():
+    if state["array"] is None:
+        print("Error: the array has not been created yet (menu item 2).")
+        return
+
+    print(f"\n--- Array ({state['height']} rows x {state['width']} columns) ---")
+    for row in state["array"]:
+        print(" ".join(f"{x:4d}" for x in row))
+
+
 def show_menu():
     print("\n=== Main menu ===")
     print("1. Enter array size")
@@ -87,7 +97,7 @@ def main():
         elif choice == "2":
             create_array()
         elif choice == "3":
-            print("Not implemented yet")
+            view_array()
         elif choice == "4":
             print("Not implemented yet")
         elif choice == "5":
