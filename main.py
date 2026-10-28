@@ -114,7 +114,20 @@ def func_b():
 
 
 def func_c():
-    print("Пока не реализовано")
+    arr = state["array"]
+    n, m = arr.shape
+    if n != m:
+        print("Ошибка: для работы с диагоналями массив должен быть квадратным (ширина = высота).")
+        return
+
+    above = [int(arr[i, j]) for i in range(n) for j in range(i + 1, n)]
+    if not above:
+        print("Выше главной диагонали нет элементов (массив слишком мал).")
+        return
+
+    positive = [x for x in above if x > 0]
+    print(f"Элементы выше главной диагонали: {above}")
+    print(f"Количество положительных элементов: {len(positive)}")
 
 
 def func_d():
