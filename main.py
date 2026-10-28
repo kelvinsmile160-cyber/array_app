@@ -81,7 +81,16 @@ def view_array():
 # ---------- Функции (вариант 18: задания 4, 8, 12, 20, 29) ----------
 
 def func_a():
-    print("Пока не реализовано")
+    arr = state["array"]
+    sub = arr[1::2, 1::2]
+    if sub.size == 0:
+        print("Нет элементов, у которых оба индекса нечётные (массив слишком мал).")
+        return
+    print("Элементы с нечётными индексами строки и столбца:")
+    for i in range(1, arr.shape[0], 2):
+        for j in range(1, arr.shape[1], 2):
+            print(f"  [{i}][{j}] = {arr[i, j]}")
+    print(f"Сумма: {int(sub.sum())}")
 
 
 def func_b():
