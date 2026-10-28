@@ -8,7 +8,7 @@ def read_positive_int(prompt):
         value = input(prompt).strip()
         if value.isdigit() and int(value) > 0:
             return int(value)
-        print("Error: enter a positive integer.")
+        print("Ошибка: введите целое положительное число.")
 
 
 def read_int(prompt):
@@ -17,15 +17,15 @@ def read_int(prompt):
         try:
             return int(value)
         except ValueError:
-            print("Error: enter an integer.")
+            print("Ошибка: введите целое число.")
 
 
 def input_size():
-    print("\n--- Enter array size ---")
-    state["width"] = read_positive_int("Width (number of columns): ")
-    state["height"] = read_positive_int("Height (number of rows): ")
+    print("\n--- Ввод размера массива ---")
+    state["width"] = read_positive_int("Ширина (количество столбцов): ")
+    state["height"] = read_positive_int("Высота (количество строк): ")
     state["array"] = None
-    print(f"Size set: {state['height']} rows x {state['width']} columns")
+    print(f"Размер задан: {state['height']} строк x {state['width']} столбцов")
 
 
 def create_manual():
@@ -33,28 +33,28 @@ def create_manual():
     arr = np.zeros((height, width), dtype=int)
     for i in range(height):
         for j in range(width):
-            arr[i, j] = read_int(f"Enter element [{i}][{j}]: ")
+            arr[i, j] = read_int(f"Введите элемент [{i}][{j}]: ")
     state["array"] = arr
-    print("Array created manually.")
+    print("Массив создан вручную.")
 
 
 def create_auto():
     height, width = state["height"], state["width"]
     state["array"] = np.random.randint(0, 101, size=(height, width))
-    print("Array created automatically (random numbers 0-100).")
+    print("Массив создан автоматически (случайные числа от 0 до 100).")
 
 
 def create_array():
     if state["width"] is None:
-        print("Error: set the array size first (menu item 1).")
+        print("Ошибка: сначала задайте размер массива (пункт меню 1).")
         return
 
     while True:
-        print("\n--- Create array ---")
-        print("1. Manually")
-        print("2. Automatically")
-        print("3. Back")
-        choice = input("Choose an item (1-3): ").strip()
+        print("\n--- Создание массива ---")
+        print("1. Вручную")
+        print("2. Автоматически")
+        print("3. Назад")
+        choice = input("Выберите пункт (1-3): ").strip()
 
         if choice == "1":
             create_manual()
@@ -65,79 +65,79 @@ def create_array():
         elif choice == "3":
             return
         else:
-            print("Invalid choice. Enter a number from 1 to 3.")
+            print("Неверный выбор. Введите число от 1 до 3.")
 
 
 def view_array():
     if state["array"] is None:
-        print("Error: the array has not been created yet (menu item 2).")
+        print("Ошибка: массив ещё не создан (пункт меню 2).")
         return
 
-    print(f"\n--- Array ({state['height']} rows x {state['width']} columns) ---")
+    print(f"\n--- Массив ({state['height']} строк x {state['width']} столбцов) ---")
     for row in state["array"]:
         print(" ".join(f"{x:4d}" for x in row))
 
 
-# ---------- Functions (variant 18: tasks 4, 8, 12, 20, 29) ----------
+# ---------- Функции (вариант 18: задания 4, 8, 12, 20, 29) ----------
 
 def func_a():
-    print("Not implemented yet")
+    print("Пока не реализовано")
 
 
 def func_b():
-    print("Not implemented yet")
+    print("Пока не реализовано")
 
 
 def func_c():
-    print("Not implemented yet")
+    print("Пока не реализовано")
 
 
 def func_d():
-    print("Not implemented yet")
+    print("Пока не реализовано")
 
 
 def func_e():
-    print("Not implemented yet")
+    print("Пока не реализовано")
 
 
 def run_functions():
     if state["array"] is None:
-        print("Error: the array has not been created yet (menu item 2).")
+        print("Ошибка: массив ещё не создан (пункт меню 2).")
         return
 
     actions = {"a": func_a, "b": func_b, "c": func_c, "d": func_d, "e": func_e}
 
     while True:
-        print("\n--- Functions ---")
-        print("a. Sum of elements with both odd indices")
-        print("b. Sum of anti-diagonal and product of main diagonal")
-        print("c. Count of positive elements above the main diagonal")
-        print("d. Row with the largest sum of elements")
-        print("e. Replace elements smaller than the first row sum with that sum")
-        print("0. Back")
-        choice = input("Choose an item (a-e or 0): ").strip().lower()
+        print("\n--- Функции ---")
+        print("a. Сумма элементов, у которых оба индекса нечётные")
+        print("b. Сумма элементов побочной диагонали и произведение элементов главной диагонали")
+        print("c. Количество положительных элементов выше главной диагонали")
+        print("d. Строка с наибольшей суммой элементов")
+        print("e. Замена элементов, меньших суммы первой строки, на эту сумму")
+        print("0. Назад")
+        choice = input("Выберите пункт (a-e или 0): ").strip().lower()
 
         if choice == "0":
             return
         elif choice in actions:
             actions[choice]()
         else:
-            print("Invalid choice. Enter a letter from a to e, or 0.")
+            print("Неверный выбор. Введите букву от a до e или 0.")
 
 
 def show_menu():
-    print("\n=== Main menu ===")
-    print("1. Enter array size")
-    print("2. Create array")
-    print("3. View array")
-    print("4. Run functions")
-    print("5. Exit")
+    print("\n=== Главное меню ===")
+    print("1. Ввод размера массива")
+    print("2. Создание массива")
+    print("3. Просмотр массива")
+    print("4. Выполнение функций")
+    print("5. Выход")
 
 
 def main():
     while True:
         show_menu()
-        choice = input("Choose an item (1-5): ").strip()
+        choice = input("Выберите пункт (1-5): ").strip()
 
         if choice == "1":
             input_size()
@@ -148,9 +148,9 @@ def main():
         elif choice == "4":
             run_functions()
         elif choice == "5":
-            print("Not implemented yet")
+            print("Пока не реализовано")
         else:
-            print("Invalid choice. Enter a number from 1 to 5.")
+            print("Неверный выбор. Введите число от 1 до 5.")
 
 
 if __name__ == "__main__":
